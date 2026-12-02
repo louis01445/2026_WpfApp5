@@ -9,36 +9,106 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="350"/>
-            <RowDefinition Height="50"/>
+            <RowDefinition Height="350*"/>
+            <RowDefinition Height="35"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="350*"/>
             <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400*"/>
         </Grid.ColumnDefinitions>
+
+        <!-- 上方學生選擇區 -->
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal">
-            <Label Content="學生" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-            <ComboBox x:Name="studentComboBox" HorizontalAlignment="Left" VerticalAlignment="Center" Width="120"/>
+            <Label Content="學生" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="16" FontWeight="Bold"/>
+            <ComboBox x:Name="studentComboBox" HorizontalAlignment="Left" VerticalAlignment="Center" Width="180" Height="30" Margin="15,0,0,0" FontSize="16" SelectionChanged="studentComboBox_SelectionChanged"/>
         </StackPanel>
+
+        <!-- 下方狀態列 -->
         <StatusBar Grid.Row="2" Grid.ColumnSpan="3">
-            <TextBlock Width="300" VerticalAlignment="Center"/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Width="300" HorizontalAlignment="Left" Height="28" Margin="20,0,0,0" FontSize="16" VerticalAlignment="Center"/>
+            </StatusBarItem>
         </StatusBar>
-        <TabControl Grid.Row="1">
+
+        <!-- 左側分頁控制項 -->
+        <TabControl Grid.Row="1" Margin="3,3,3,3">
+            <!-- 分頁一：以教師分類課程 (TreeView) -->
             <TabItem Header="以教師分類課程">
-                <TreeView x:Name="teacherTreeView" Background="#FFFF86F5"/>
+                <TreeView x:Name="teacherTreeView" Background="#FFFF86F5" SelectedItemChanged="teacherTreeView_SelectedItemChanged">
+                    <TreeView.Resources>
+                        <HierarchicalDataTemplate DataType="{x:Type local:Teacher}" ItemsSource="{Binding TeachingCourses}">
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                                <Image Width="20" Height="20" Source="C:\Users\USER\source\repos\2026_WpfApp5\2026_WpfApp5\teacher.png"/>
+                                <TextBlock Text="{Binding TeacherName}" FontSize="16" FontWeight="Bold" Margin="5,0,0,0" TextDecorations="Underline"/>
+                                <TextBlock Text="(" FontSize="16"/>
+                                <TextBlock Text="{Binding TeachingCourses.Count}" FontSize="16" FontWeight="Bold" Margin="2,0,2,0"/>
+                                <TextBlock Text=")" FontSize="16"/>
+                            </StackPanel>
+                        </HierarchicalDataTemplate>
+                        <DataTemplate DataType="{x:Type local:Course}">
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                                <Image Width="20" Height="20" Source="C:\Users\USER\source\repos\2026_WpfApp5\2026_WpfApp5\course.png"/>
+                                <TextBlock Text="{Binding CourseName}" FontSize="16" Foreground="Red" FontWeight="Bold" Margin="5,0,0,0"/>
+                                <TextBlock Text=" - " FontSize="16"/>
+                                <TextBlock Text="{Binding Type}" FontSize="16" Foreground="DarkGreen" FontWeight="Bold" TextDecorations="Underline"/>
+                                <TextBlock Text="學分" FontSize="16"/>
+                                <TextBlock Text="{Binding Point}" FontSize="16" Foreground="#FF4E4ECC" Margin="5,0,5,0"/>
+                                <TextBlock Text="開課班級：" FontSize="16" Margin="15,0,0,0"/>
+                                <TextBlock Text="{Binding OpeningClass}" FontSize="16" FontWeight="Bold"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </TreeView.Resources>
+                </TreeView>
             </TabItem>
-            <TabItem Header="所有課程" Height="21" Margin="-2,0,-2,0" VerticalAlignment="Bottom">
-                <ListBox x:Name="teacherListBox" Background="#FF00E2FF"/>
-                
+
+            <!-- 分頁二：所有課程 (ListBox) -->
+            <TabItem Header="所有課程">
+                <ListBox x:Name="teacherListBox" Background="#FF00E2FF" SelectionChanged="teacherListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Vertical" Margin="5,5,0,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Width="20" Height="20" Source="C:\Users\USER\source\repos\2026_WpfApp5\2026_WpfApp5\teacher.png"/>
+                                    <TextBlock Text="授課教師： " FontSize="16"/>
+                                    <TextBlock Text="{Binding Tutor.TeacherName}" FontSize="16" FontWeight="Bold" TextDecorations="Underline"/>
+                                    <TextBlock Text="開課班級： " FontSize="16" Margin="15,0,0,0"/>
+                                    <TextBlock Text="{Binding OpeningClass}" FontSize="16" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Width="20" Height="20" Source="C:\Users\USER\source\repos\2026_WpfApp5\2026_WpfApp5\course.png"/>
+                                    <TextBlock Text="{Binding CourseName}" FontSize="16" Foreground="Red" FontWeight="Bold"/>
+                                    <TextBlock Text=" - " FontSize="16"/>
+                                    <TextBlock Text="{Binding Type}" FontSize="16" Foreground="DarkGreen" FontWeight="Bold" TextDecorations="Underline"/>
+                                    <TextBlock Text="學分：" FontSize="16"/>
+                                    <TextBlock Text="{Binding Point}" FontSize="16" Foreground="#FF4E4ECC" Margin="5,0,5,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </TabItem>
         </TabControl>
+
+        <!-- 中間操作按鈕區 -->
         <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-            <Button x:Name="addCourseButton" Content="選課" Width="60" Height="30" Margin="0,10,0,10"/>
-            <Button x:Name="addCourseButton1" Content="退選" Width="60" Height="30" Margin="0,10,0,10"/>
-            <Button x:Name="addCourseButton2" Content="存檔" Width="60" Height="30" Margin="0,10,0,10"/>
+            <Button x:Name="addCourseButton" Content="選課" Width="60" Height="30" HorizontalAlignment="Center" Margin="0,50,0,0" FontSize="16" Click="addCourseButton_Click"/>
+            <Button x:Name="addCourseButton1" Content="退選" Width="60" Height="30" HorizontalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
+            <Button x:Name="addCourseButton2" Content="存檔" Width="60" Height="30" HorizontalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
         </StackPanel>
-        <ListView Grid.Row="1" Grid.Column="2" Background="#FFFF29ED">
+
+        <!-- 右側選課紀錄清單 (ListView) -->
+        <ListView x:Name="RecordListView" Grid.Row="1" Grid.Column="2" Background="#FFFF29ED" FontSize="14" HorizontalContentAlignment="Center">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="學號" DisplayMemberBinding="{Binding selectedStudent.StudentId}" Width="80"/>
+                    <GridViewColumn Header="姓名" DisplayMemberBinding="{Binding selectedStudent.StudentName}" Width="80"/>
+                    <GridViewColumn Header="課程名稱" DisplayMemberBinding="{Binding selectedCourse.CourseName}" Width="120"/>
+                    <GridViewColumn Header="開課班級" DisplayMemberBinding="{Binding selectedCourse.OpeningClass}" Width="80"/>
+                    <GridViewColumn Header="類別" DisplayMemberBinding="{Binding selectedCourse.Type}" Width="60"/>
+                    <GridViewColumn Header="學分" DisplayMemberBinding="{Binding selectedCourse.Point}" Width="50"/>
+                </GridView>
+            </ListView.View>
         </ListView>
     </Grid>
 </Window>

@@ -2,7 +2,19 @@
 {
     internal class Record
     {
-        public Student SelectStudent { get; set; }
-        public Course  SelectCourse { get; set; }
+        public Student selectedStudent { get; set; }
+        public Course selectedCourse { get; set; }
+
+        
+        public bool Equals(Record record)
+        {
+            return selectedStudent.StudentId == record.selectedStudent.StudentId &&
+                selectedCourse.CourseName == record.selectedCourse.CourseName;
+        }
+
+        public override string ToString()
+        {
+            return $"{selectedStudent.StudentName} / {selectedCourse.CourseName} {selectedCourse.Point} {selectedCourse.Tutor.TeacherName}";
+        }
     }
 }
