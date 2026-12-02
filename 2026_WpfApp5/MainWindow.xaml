@@ -28,8 +28,9 @@
             <TabItem Header="以教師分類課程">
                 <TreeView x:Name="teacherTreeView" Background="#FFFF86F5"/>
             </TabItem>
-            <TabItem Header="所有課程">
+            <TabItem Header="所有課程" Height="21" Margin="-2,0,-2,0" VerticalAlignment="Bottom">
                 <ListBox x:Name="teacherListBox" Background="#FF00E2FF"/>
+                
             </TabItem>
         </TabControl>
         <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
